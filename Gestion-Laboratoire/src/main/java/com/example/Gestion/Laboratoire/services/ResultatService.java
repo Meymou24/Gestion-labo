@@ -21,6 +21,9 @@ public class ResultatService {
         }
         return null; 
     }
+    public Resultat trouverParId(Long id){
+        return resultatRepository.findById(id).orElseThrow(() -> new RuntimeException("Resultat introuvable avec l'id : " + id));
+    }
 
 }
 

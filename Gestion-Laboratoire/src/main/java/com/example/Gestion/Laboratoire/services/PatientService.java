@@ -23,8 +23,19 @@ public class PatientService {
     public List<Patient> findByName(String nom) {
         return patientRepository.findByNomContainingIgnoreCase(nom);
     } 
-    // public Patient updatePatient(Patient patient){
-        
-    // }
+    public Patient updatePatient(Long id, Patient newPatient) {
+    return patientRepository.findById(id)
+            .map(oldPatient -> {
+                oldPatient.setNom(newPatient.getNom());
+                oldPatient.setPrenom(newPatient.getPrenom());
+                oldPatient.setTel(newPatient.getTel());
+                oldPatient.setSexe(newPatient.getSexe());
+                return patientRepository.save(oldPatient);
+            })
+            .orElseThrow(() -> new RuntimeException("Patient introuvable avec l'id : " + id));
+} 
+    public void delete(Long id){
+        patientRepository.deleteById(id);
+    }
     
 }

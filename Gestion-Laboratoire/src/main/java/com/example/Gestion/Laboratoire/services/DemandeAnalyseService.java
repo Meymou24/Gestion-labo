@@ -20,7 +20,7 @@ public class DemandeAnalyseService {
     } 
     public DemandeAnalyse createDemande(DemandeAnalyse demande){
         demande.setDateDemande(LocalDate.now());
-        demande.setStatus("EN ETTENTE ");
+        demande.setStatut("EN ATTENTE ");
         Double total= 0.0;
         if(demande.getAnalyses()!=null){
             for(Analyse a : demande.getAnalyses()){

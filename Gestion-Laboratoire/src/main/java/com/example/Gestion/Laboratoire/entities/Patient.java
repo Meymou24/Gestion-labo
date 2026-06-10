@@ -5,14 +5,17 @@ import java.time.LocalDate;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import lombok.Data;
 @Entity
+@Data
 public class Patient {
     @Id
     @GeneratedValue
-    long id;
-    String nom;
-    String prenom;
-    LocalDate dateNaissance;
-    Double tel;
+    private long id;
+    private String nom;
+    private String prenom;
+    private LocalDate dateNaissance;
+    private String sexe;
+    private Double tel;
 
 }

@@ -17,12 +17,12 @@ public class DemandeAnalyse {
     @GeneratedValue
     private long id;
     private LocalDate dateDemande;
-    private String status;
+    private String statut;
     private Double montantTotale;
     @ManyToOne
-    Patient patient;
+     private Patient patient;
     @ManyToOne
-    Medecin mdecin;
+    private Medecin medecin;
     @OneToMany
     private List<Resultat> resultats;
     @OneToMany

@@ -3,16 +3,19 @@ package com.example.Gestion.Laboratoire.controllers;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
 import com.example.Gestion.Laboratoire.entities.Patient;
 import com.example.Gestion.Laboratoire.services.PatientService;
 
-@Controller
+@RestController
 @RequestMapping("/patients")
 public class PatientController {
      private final PatientService patientService ;
@@ -31,4 +34,15 @@ public class PatientController {
     public List<Patient> getAllPatients() {
         return patientService.listAllPatients();
     }
+   @PutMapping("/{id}")
+    public Patient updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
+    return patientService.updatePatient(id, patient);
+}
+   @DeleteMapping("/{id}")
+   public void delete(Long id){
+    patientService.delete(id);
+   }
+
+   
+
 }

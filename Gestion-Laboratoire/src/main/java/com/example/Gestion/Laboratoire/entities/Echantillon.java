@@ -18,5 +18,5 @@ public class Echantillon {
     private String etat;
     private LocalDate datePrelevement;
     @ManyToOne
-    private DemandeAnalyse demande;
+    private DemandeAnalyse demandeAn;
 }

@@ -4,14 +4,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import lombok.Data;
 @Entity
+@Data
 public class User {
     @Id
     @GeneratedValue
-    long id;
-    String nom;
-    String email;
-    String password;
+     private long id;
+    private String nom;
+    private String email;
+    private String password;
     @ManyToOne
     private Role role;
 }
