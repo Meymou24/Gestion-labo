@@ -13,14 +13,19 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.example.Gestion.Laboratoire.entities.Patient;
+import com.example.Gestion.Laboratoire.dto.PatientHistoriqueEntry;
 import com.example.Gestion.Laboratoire.services.PatientService;
+import com.example.Gestion.Laboratoire.services.PatientHistoriqueService;
 
 @RestController
 @RequestMapping("/patients")
 public class PatientController {
-     private final PatientService patientService ;
-     public PatientController (PatientService patientService){
-        this.patientService=patientService;
+     private final PatientService patientService;
+     private final PatientHistoriqueService patientHistoriqueService;
+
+     public PatientController(PatientService patientService, PatientHistoriqueService patientHistoriqueService) {
+        this.patientService = patientService;
+        this.patientHistoriqueService = patientHistoriqueService;
      }
     @PostMapping()
     public Patient SavePatient(@RequestBody Patient patient){
@@ -39,10 +44,13 @@ public class PatientController {
     return patientService.updatePatient(id, patient);
 }
    @DeleteMapping("/{id}")
-   public void delete(Long id){
+   public void delete(@PathVariable Long id){
     patientService.delete(id);
    }
 
-   
-
+   @GetMapping("/{id}/historique")
+   public List<PatientHistoriqueEntry> getPatientHistorique(@PathVariable Long id) {
+    patientService.findById(id);
+    return patientHistoriqueService.getHistoriquePatient(id);
+   }
 }

@@ -10,7 +10,7 @@ public class Analyse {
     @Id
     @GeneratedValue
     private long id;
-    private String NomAnalyse;
+    private String nomAnalyse;
     private  String valeurNormale;
     private String categorie;
     private String unite;

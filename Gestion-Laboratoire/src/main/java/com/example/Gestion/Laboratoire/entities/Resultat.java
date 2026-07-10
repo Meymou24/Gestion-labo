@@ -17,4 +17,6 @@ public class Resultat {
     private String unite;
     @ManyToOne
     private DemandeAnalyse demandeAnalyse;
+    @ManyToOne
+    private Analyse analyse;
 }

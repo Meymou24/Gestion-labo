@@ -8,4 +8,5 @@ import com.example.Gestion.Laboratoire.entities.Patient;
 @Repository
 public interface PatientRepository extends JpaRepository<Patient,Long>{
     List<Patient> findByNomContainingIgnoreCase(String nom);
+    List<Patient> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(String nom, String prenom);
 }
